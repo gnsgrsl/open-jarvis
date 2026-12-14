@@ -21,19 +21,61 @@ data class AutomationEntity(
     val runCount: Int = 0
 )
 
+fun AutomationManager.Automation.toEntity(): AutomationEntity {
+    val base = AutomationEntity(
+        id = id,
+        name = name,
+        command = command,
+        scheduleType = "",
+        enabled = enabled,
+        lastRun = lastRun,
+        lastResult = lastResult,
+        runCount = runCount
+    )
+    return when (val s = schedule) {
+        is AutomationManager.AutomationSchedule.Daily ->
+            base.copy(scheduleType = "daily", scheduleHour = s.hour, scheduleMinute = s.minute)
+        is AutomationManager.AutomationSchedule.Weekly ->
+            base.copy(scheduleType = "weekly", scheduleDayOfWeek = s.dayOfWeek, scheduleHour = s.hour, scheduleMinute = s.minute)
+        is AutomationManager.AutomationSchedule.Interval ->
+            base.copy(scheduleType = "interval", scheduleIntervalMs = s.intervalMs)
+        is AutomationManager.AutomationSchedule.Once ->
+            base.copy(scheduleType = "once", scheduleIntervalMs = s.atMs)
+    }
+}
+
+fun AutomationEntity.toAutomation(): AutomationManager.Automation {
+    val schedule = when (scheduleType) {
+        "daily" -> AutomationManager.AutomationSchedule.Daily(scheduleHour, scheduleMinute)
+        "weekly" -> AutomationManager.AutomationSchedule.Weekly(scheduleDayOfWeek, scheduleHour, scheduleMinute)
+        "once" -> AutomationManager.AutomationSchedule.Once(scheduleIntervalMs)
+        else -> AutomationManager.AutomationSchedule.Interval(scheduleIntervalMs)
+    }
+    return AutomationManager.Automation(
+        id = id,
+        name = name,
+        command = command,
+        schedule = schedule,
+        enabled = enabled,
+        lastRun = lastRun,
+        lastResult = lastResult,
+        runCount = runCount
+    )
+}
+
 @Dao
 interface AutomationDao {
     @Query("SELECT * FROM automations ORDER BY name")
-    suspend fun getAll(): List<AutomationManager.Automation>
+    suspend fun getAll(): List<AutomationEntity>
     
     @Query("SELECT * FROM automations WHERE id = :id")
-    suspend fun getById(id: String): AutomationManager.Automation?
+    suspend fun getById(id: String): AutomationEntity?
     
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(automation: AutomationManager.Automation)
+    suspend fun insert(automation: AutomationEntity)
     
     @Update
-    suspend fun update(automation: AutomationManager.Automation)
+    suspend fun update(automation: AutomationEntity)
     
     @Query("DELETE FROM automations WHERE id = :id")
     suspend fun delete(id: String)

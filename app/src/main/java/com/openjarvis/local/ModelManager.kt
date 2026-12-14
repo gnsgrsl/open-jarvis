@@ -30,7 +30,7 @@ class ModelManager(private val context: Context) {
     }
     
     fun getDownloadedTier(): ModelTier? {
-        return ModelTier.entries.find { isModelDownloaded(it) }
+        return ModelTier.values().find { isModelDownloaded(it) }
     }
     
     fun canLoadModel(tier: ModelTier): Boolean {
@@ -52,11 +52,11 @@ class ModelManager(private val context: Context) {
                 throw Exception("Not enough RAM. Need ${tier.ramRequiredMB}MB free.")
             }
             
-            _state.value = ModelState.Loading
+            _state.value = ModelState.Loading(tier)
             
             resetUnloadTimer()
             
-            _state.value = ModelStateLoaded(tier)
+            _state.value = ModelState.Loaded(tier)
         }
     }
     
@@ -182,7 +182,7 @@ class ModelManager(private val context: Context) {
         
         companion object {
             fun fromName(name: String): ModelTier? {
-                return entries.find { it.displayName.equals(name, ignoreCase = true) }
+                return values().find { it.displayName.equals(name, ignoreCase = true) }
             }
         }
     }
