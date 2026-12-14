@@ -69,7 +69,7 @@ fun FloatingOverlayWidget(
     LaunchedEffect(isExpanded) {
         if (isExpanded && !hasAnimatedOnce) {
             hasAnimatedOnce = true
-            val full = "command..."
+            val full = "komut..."
             for (char in full) {
                 placeholderText += char
                 delay(30)
@@ -329,7 +329,7 @@ private fun ExpandedOverlay(
                     IconButton(onClick = onCollapse) {
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Collapse",
+                            contentDescription = "Küçült",
                             tint = VoidColor.TextDisabled
                         )
                     }
@@ -530,7 +530,7 @@ private fun InputRowWithVoice(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Default.Mic,
-                        contentDescription = "Voice input",
+                        contentDescription = "Sesle komut",
                         tint = Color.White,
                         modifier = Modifier
                             .padding(8.dp)
@@ -599,7 +599,7 @@ private fun InputRowWithVoice(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Filled.KeyboardArrowUp,
-                    contentDescription = "Send",
+                    contentDescription = "Gönder",
                     tint = Color.White,
                     modifier = Modifier.size(16.dp)
                 )
@@ -681,9 +681,9 @@ private fun formatRelativeTime(timestamp: Long): String {
     val diff = System.currentTimeMillis() - timestamp
     val minutes = diff / 60000
     return when {
-        minutes < 1 -> "now"
-        minutes < 60 -> "${minutes}m"
-        else -> "${minutes / 60}h"
+        minutes < 1 -> "şimdi"
+        minutes < 60 -> "${minutes} dk"
+        else -> "${minutes / 60} sa"
     }
 }
 

@@ -106,7 +106,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                     
                     if (currentScreen < 4) {
                         TextButton(onClick = { currentScreen++ }) {
-                            Text("Skip", color = VoidColor.TextDisabled)
+                            Text("Atla", color = VoidColor.TextDisabled)
                         }
                     }
                 }
@@ -134,7 +134,7 @@ private fun WelcomeScreen(onGetStarted: () -> Unit) {
         Spacer(modifier = Modifier.height(32.dp))
         
         Text(
-            text = "Your AI. Your Phone.\nYour Control.",
+            text = "Senin yapay zekân. Senin telefonun.\nSenin kontrolün.",
             fontSize = 20.sp,
             color = VoidColor.TextPrimary,
             textAlign = TextAlign.Center
@@ -143,7 +143,7 @@ private fun WelcomeScreen(onGetStarted: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
         
         Text(
-            text = "Give Jarvis a prompt.\nIt handles everything.",
+            text = "Jarvis'e ne istediğini söyle.\nGerisini o halleder.",
             fontSize = 14.sp,
             color = VoidColor.TextDisabled,
             textAlign = TextAlign.Center
@@ -159,7 +159,7 @@ private fun WelcomeScreen(onGetStarted: () -> Unit) {
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                text = "Get Started",
+                text = "Başla",
                 modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp)
             )
         }
@@ -172,7 +172,7 @@ private fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
         modifier = Modifier.fillMaxSize()
     ) {
         Text(
-            text = "Permissions",
+            text = "İzinler",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = VoidColor.TextPrimary
@@ -181,16 +181,16 @@ private fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         
         Text(
-            text = "Jarvis needs a few permissions to control your device",
+            text = "Jarvis'in cihazını yönetebilmesi için birkaç izin gerekiyor",
             fontSize = 14.sp,
             color = VoidColor.TextDisabled
         )
         
         Spacer(modifier = Modifier.height(32.dp))
         
-        PermissionRow("Accessibility Service", "Required to tap, type, and control apps")
-        PermissionRow("Overlay Permission", "Required to show the floating control pill")
-        PermissionRow("Notification Access", "Required to read and reply to messages")
+        PermissionRow("Erişilebilirlik Hizmeti", "Dokunmak, yazmak ve uygulamaları yönetmek için gerekli")
+        PermissionRow("Üstte Gösterme İzni", "Ekranda yüzen kontrol düğmesini göstermek için gerekli")
+        PermissionRow("Bildirim Erişimi", "Mesajları okumak ve yanıtlamak için gerekli")
         
         Spacer(modifier = Modifier.weight(1f))
         
@@ -199,7 +199,7 @@ private fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = VoidColor.Violet),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Continue")
+            Text("Devam")
         }
     }
 }
@@ -237,7 +237,7 @@ private fun ProviderScreen(onBack: () -> Unit, onContinue: () -> Unit, onSkip: (
         modifier = Modifier.fillMaxSize()
     ) {
         Text(
-            text = "Choose Your AI",
+            text = "Yapay Zekânı Seç",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = VoidColor.TextPrimary
@@ -246,7 +246,7 @@ private fun ProviderScreen(onBack: () -> Unit, onContinue: () -> Unit, onSkip: (
         Spacer(modifier = Modifier.height(8.dp))
         
         Text(
-            text = "Connect an AI brain",
+            text = "Bir yapay zekâ bağla",
             fontSize = 14.sp,
             color = VoidColor.TextDisabled
         )
@@ -257,8 +257,8 @@ private fun ProviderScreen(onBack: () -> Unit, onContinue: () -> Unit, onSkip: (
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ProviderCard("Groq", "Free · Fast", Modifier.weight(1f))
-            ProviderCard("Gemini", "Free tier", Modifier.weight(1f))
+            ProviderCard("Groq", "Ücretsiz · Hızlı", Modifier.weight(1f))
+            ProviderCard("Gemini", "Ücretsiz paket", Modifier.weight(1f))
         }
         
         Spacer(modifier = Modifier.height(8.dp))
@@ -267,8 +267,8 @@ private fun ProviderScreen(onBack: () -> Unit, onContinue: () -> Unit, onSkip: (
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ProviderCard("OpenRouter", "Free models", Modifier.weight(1f))
-            ProviderCard("Local", "Offline", Modifier.weight(1f))
+            ProviderCard("OpenRouter", "Ücretsiz modeller", Modifier.weight(1f))
+            ProviderCard("Yerel", "Çevrimdışı", Modifier.weight(1f))
         }
         
         Spacer(modifier = Modifier.weight(1f))
@@ -278,7 +278,7 @@ private fun ProviderScreen(onBack: () -> Unit, onContinue: () -> Unit, onSkip: (
             colors = ButtonDefaults.buttonColors(containerColor = VoidColor.Violet),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Continue")
+            Text("Devam")
         }
     }
 }
@@ -303,14 +303,14 @@ private fun ProviderCard(name: String, subtitle: String, modifier: Modifier = Mo
 @Composable
 private fun TryItScreen(onBack: () -> Unit, onSuccess: () -> Unit) {
     val tryItScope = rememberCoroutineScope()
-    var command by remember { mutableStateOf("Open Chrome and search for weather") }
+    var command by remember { mutableStateOf("Chrome'u aç ve hava durumunu ara") }
     var isRunning by remember { mutableStateOf(false) }
     
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
         Text(
-            text = "Try It",
+            text = "Dene",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = VoidColor.TextPrimary
@@ -319,7 +319,7 @@ private fun TryItScreen(onBack: () -> Unit, onSuccess: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         
         Text(
-            text = "Let's try your first prompt",
+            text = "İlk komutunu deneyelim",
             fontSize = 14.sp,
             color = VoidColor.TextDisabled
         )
@@ -334,7 +334,7 @@ private fun TryItScreen(onBack: () -> Unit, onSuccess: () -> Unit) {
                 focusedBorderColor = VoidColor.Violet,
                 unfocusedBorderColor = VoidColor.BorderSubtle
             ),
-            placeholder = { Text("Type your command...") }
+            placeholder = { Text("Komutunu yaz...") }
         )
         
         Spacer(modifier = Modifier.height(16.dp))
@@ -350,7 +350,7 @@ private fun TryItScreen(onBack: () -> Unit, onSuccess: () -> Unit) {
                 CircularProgressIndicator(color = VoidColor.Violet)
             } else {
                 Text(
-                    "Press Run to execute",
+                    "Çalıştırmak için Çalıştır'a bas",
                     color = VoidColor.TextDisabled
                 )
             }
@@ -371,7 +371,7 @@ private fun TryItScreen(onBack: () -> Unit, onSuccess: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             enabled = !isRunning
         ) {
-            Text(if (isRunning) "Running..." else "Run This")
+            Text(if (isRunning) "Çalışıyor..." else "Çalıştır")
         }
     }
 }
@@ -393,7 +393,7 @@ private fun ReadyScreen(onStart: () -> Unit) {
         Spacer(modifier = Modifier.height(24.dp))
         
         Text(
-            text = "You're Ready",
+            text = "Hazırsın",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = VoidColor.TextPrimary
@@ -402,7 +402,7 @@ private fun ReadyScreen(onStart: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         
         Text(
-            text = "Jarvis is ready to help you",
+            text = "Jarvis sana yardım etmeye hazır",
             fontSize = 14.sp,
             color = VoidColor.TextDisabled
         )
@@ -415,7 +415,7 @@ private fun ReadyScreen(onStart: () -> Unit) {
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                text = "Start Using Jarvis",
+                text = "Jarvis'i Kullanmaya Başla",
                 modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp)
             )
         }

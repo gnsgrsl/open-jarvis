@@ -46,7 +46,7 @@ fun MemoryInsightCard(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = "MEMORY INSIGHTS",
+                text = "HAFIZADAN ÇIKARIMLAR",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(600),
@@ -68,17 +68,17 @@ fun MemoryInsightCard(
                     modifier = Modifier.weight(1f)
                 )
                 InsightItem(
-                    label = "Top App",
+                    label = "En Çok Kullanılan",
                     value = topApp?.label ?: "-",
                     modifier = Modifier.weight(1f)
                 )
                 InsightItem(
-                    label = "Contact",
+                    label = "Kişi",
                     value = topContact?.name ?: "-",
                     modifier = Modifier.weight(1f)
                 )
                 InsightItem(
-                    label = "Provider",
+                    label = "Sağlayıcı",
                     value = topProvider?.providerName ?: "-",
                     modifier = Modifier.weight(1f)
                 )

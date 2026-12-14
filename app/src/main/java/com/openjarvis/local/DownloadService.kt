@@ -84,7 +84,7 @@ class DownloadService : Service() {
         )
         
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Downloading model...")
+            .setContentTitle("Model indiriliyor...")
             .setContentText("${(progress * 100).toInt()}% complete")
             .setSmallIcon(R.drawable.ic_notification)
             .setProgress(100, (progress * 100).toInt(), false)

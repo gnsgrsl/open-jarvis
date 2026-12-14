@@ -44,7 +44,7 @@ class ProviderFallbackChain(private val context: Context) {
             
             if (errorMsg.contains("429")) {
                 cooldownMap[name] = System.currentTimeMillis() + 60_000
-                _notification.value = "Rate limited by $name, trying next provider..."
+                _notification.value = "$name istek sınırına ulaştı, sıradaki sağlayıcı deneniyor..."
             }
             
             if (errorMsg.contains("401")) {
@@ -72,30 +72,30 @@ object JarvisErrorTranslator {
     fun translate(error: Throwable, providerName: String?): String {
         return when {
             error.message?.contains("401") == true ->
-                "API key rejected by ${providerName ?: "provider"}. Check your key in Settings."
+                "${providerName ?: "Sağlayıcı"} API anahtarını kabul etmedi. Ayarlar'dan anahtarını kontrol et."
             
             error.message?.contains("429") == true ->
-                "Rate limited by ${providerName ?: "provider"}. Trying next provider..."
+                "${providerName ?: "Sağlayıcı"} istek sınırına ulaştı. Sıradaki sağlayıcı deneniyor..."
             
             error.message?.contains("503") == true ->
-                "${providerName ?: "Provider"} is down. Try a different provider in Settings."
+                "${providerName ?: "Sağlayıcı"} şu an çalışmıyor. Ayarlar'dan başka bir sağlayıcı seç."
             
             error.message?.contains("timeout") == true ->
-                "Request timed out after 30s. Your internet may be slow."
+                "İstek 30 saniyede yanıt alamadı. İnternetin yavaş olabilir."
             
             error.message?.contains("Unable to resolve host") == true ->
-                "No internet connection. Switch to Local Model in Settings for offline use."
+                "İnternet bağlantısı yok. Çevrimdışı kullanmak için Ayarlar'dan yerel modele geç."
             
             error is org.json.JSONException ->
-                "AI returned unexpected response. Retrying with stricter instructions..."
+                "Yapay zekâ beklenmedik bir yanıt verdi. Daha net talimatlarla yeniden deneniyor..."
             
             error.message?.contains("SecurityException") == true ->
-                "Permission denied. Check that Accessibility Service is still enabled."
+                "İzin reddedildi. Erişilebilirlik hizmetinin hâlâ açık olduğunu kontrol et."
             
             error.message?.contains("NullPointerException") == true ->
-                "Screen changed unexpectedly. Trying to recover..."
+                "Ekran beklenmedik şekilde değişti. Toparlanmaya çalışılıyor..."
             
-            else -> "Something went wrong: ${error.message?.take(100) ?: "Unknown error"}"
+            else -> "Bir şeyler ters gitti: ${error.message?.take(100) ?: "Bilinmeyen hata"}"
         }
     }
 }

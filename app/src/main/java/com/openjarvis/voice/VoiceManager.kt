@@ -90,7 +90,7 @@ class VoiceManager(private val context: Context) {
     // Push-to-talk mode
     fun startListening() {
         if (!isVoiceEnabled()) {
-            _state.value = VoiceState.Error("Voice disabled in settings")
+            _state.value = VoiceState.Error("Ses, ayarlarda kapalı")
             return
         }
 
@@ -102,10 +102,10 @@ class VoiceManager(private val context: Context) {
                     if (!text.isNullOrBlank()) {
                         _state.value = VoiceState.Result(text)
                         if (isSpeakResultsEnabled()) {
-                            ttsEngine.speak("Heard: $text")
+                            ttsEngine.speak("Duydum: $text")
                         }
                     } else {
-                        _state.value = VoiceState.Error("Could not understand audio")
+                        _state.value = VoiceState.Error("Ses anlaşılamadı")
                     }
                 },
                 onError = { error ->
@@ -128,7 +128,7 @@ class VoiceManager(private val context: Context) {
     // Auto VAD mode
     fun startListeningWithVAD() {
         if (!isVoiceEnabled()) {
-            _state.value = VoiceState.Error("Voice disabled in settings")
+            _state.value = VoiceState.Error("Ses, ayarlarda kapalı")
             return
         }
 
@@ -142,7 +142,7 @@ class VoiceManager(private val context: Context) {
                     if (!text.isNullOrBlank()) {
                         _state.value = VoiceState.Result(text)
                         if (isSpeakResultsEnabled()) {
-                            ttsEngine.speak("Heard: $text")
+                            ttsEngine.speak("Duydum: $text")
                         }
                     } else {
                         _state.value = VoiceState.Idle

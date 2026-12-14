@@ -53,7 +53,7 @@ fun SettingsScreen(
     var voiceEnabled by remember { mutableStateOf(false) }
     var speakResults by remember { mutableStateOf(true) }
     var speechRate by remember { mutableStateOf(1.05f) }
-    var sttMode by remember { mutableStateOf("Push to Talk") }
+    var sttMode by remember { mutableStateOf("Bas-konuş") }
     
     LaunchedEffect(selectedProvider) {
         showBaseUrlField = selectedProvider == "Custom"
@@ -79,7 +79,7 @@ fun SettingsScreen(
                     .verticalScroll(scrollState)
                     .padding(horizontal = 24.dp, vertical = 16.dp)
             ) {
-                SectionLabel("AI PROVIDER")
+                SectionLabel("YAPAY ZEKÂ SAĞLAYICISI")
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
@@ -98,7 +98,7 @@ fun SettingsScreen(
                 FloatingLabelTextField(
                     value = baseUrl,
                     onValueChange = { baseUrl = it },
-                    label = "Base URL",
+                    label = "Temel URL",
                     isFocused = showBaseUrlField,
                     visible = showBaseUrlField
                 )
@@ -106,7 +106,7 @@ fun SettingsScreen(
                 FloatingLabelTextField(
                     value = apiKey,
                     onValueChange = { apiKey = it },
-                    label = "API Key",
+                    label = "API Anahtarı",
                     isFocused = false,
                     isPassword = !showPassword,
                     onTogglePassword = { showPassword = !showPassword }
@@ -120,7 +120,7 @@ fun SettingsScreen(
                 )
                 
                 Text(
-                    text = "Works with any OpenAI-compatible API",
+                    text = "OpenAI uyumlu her API ile çalışır",
                     style = TextStyle(
                         fontFamily = FontFamily.Default,
                         fontWeight = FontWeight(400),
@@ -144,13 +144,13 @@ fun SettingsScreen(
                 
                 Spacer(modifier = Modifier.height(32.dp))
                 
-                SectionLabel("VOICE")
+                SectionLabel("SES")
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
                 SettingsToggleRow(
-                    title = "Voice Assistant",
-                    subtitle = "Push to Talk · VAD supported",
+                    title = "Sesli Asistan",
+                    subtitle = "Bas-konuş · Otomatik algılama destekli",
                     enabled = voiceEnabled,
                     onToggle = { voiceEnabled = !voiceEnabled }
                 )
@@ -159,8 +159,8 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     
                     SettingsToggleRow(
-                        title = "Speak Results",
-                        subtitle = "Jarvis reads results aloud",
+                        title = "Sonuçları Seslendir",
+                        subtitle = "Jarvis sonuçları sesli okur",
                         enabled = speakResults,
                         onToggle = { speakResults = !speakResults }
                     )
@@ -178,14 +178,14 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { 
-                                    sttMode = if (sttMode == "Push to Talk") "Auto (VAD)" else "Push to Talk"
+                                    sttMode = if (sttMode == "Bas-konuş") "Otomatik" else "Bas-konuş"
                                 }
                                 .padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "STT Mode",
+                                    text = "Ses Tanıma Modu",
                                     style = TextStyle(
                                         fontFamily = FontFamily.Default,
                                         fontWeight = FontWeight(500),
@@ -194,10 +194,10 @@ fun SettingsScreen(
                                     )
                                 )
                                 Text(
-                                    text = if (sttMode == "Push to Talk") 
-                                        "Hold mic to record, release to send" 
+                                    text = if (sttMode == "Bas-konuş") 
+                                        "Kaydetmek için mikrofona basılı tut, göndermek için bırak" 
                                     else 
-                                        "Tap to record, auto-sends on silence",
+                                        "Kaydetmek için dokun, sustuğunda otomatik gönderilir",
                                     style = TextStyle(
                                         fontFamily = FontFamily.Default,
                                         fontWeight = FontWeight(400),
@@ -240,7 +240,7 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Speech Recognition",
+                                    text = "Konuşma Tanıma",
                                     style = TextStyle(
                                         fontFamily = FontFamily.Default,
                                         fontWeight = FontWeight(500),
@@ -249,7 +249,7 @@ fun SettingsScreen(
                                     )
                                 )
                                 Text(
-                                    text = "Google Speech · Online",
+                                    text = "Google Konuşma · Çevrimiçi",
                                     style = TextStyle(
                                         fontFamily = FontFamily.Default,
                                         fontWeight = FontWeight(400),
@@ -259,7 +259,7 @@ fun SettingsScreen(
                                 )
                             }
                             Text(
-                                text = "Ready",
+                                text = "Hazır",
                                 style = TextStyle(
                                     fontFamily = FontFamily.Default,
                                     fontWeight = FontWeight(500),
@@ -273,25 +273,25 @@ fun SettingsScreen(
                 
                 Spacer(modifier = Modifier.height(32.dp))
                 
-                SectionLabel("PERMISSIONS")
+                SectionLabel("İZİNLER")
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
                 PermissionRow(
-                    title = "Accessibility",
-                    subtitle = "Required — Tap to enable"
+                    title = "Erişilebilirlik",
+                    subtitle = "Gerekli · Açmak için dokun"
                 )
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
                 PermissionRow(
-                    title = "Overlay",
-                    subtitle = "Required — Tap to enable"
+                    title = "Üstte Gösterme",
+                    subtitle = "Gerekli · Açmak için dokun"
                 )
                 
                 Spacer(modifier = Modifier.height(32.dp))
                 
-                SectionLabel("ABOUT")
+                SectionLabel("HAKKINDA")
                 
                 Spacer(modifier = Modifier.height(12.dp))
                 
@@ -324,13 +324,13 @@ private fun SettingsHeader(onNavigateBack: () -> Unit) {
         IconButton(onClick = onNavigateBack) {
             Icon(
                 imageVector = Icons.Filled.KeyboardArrowLeft,
-                contentDescription = "Back",
+                contentDescription = "Geri",
                 tint = VoidColor.TextSecondary
             )
         }
         
         Text(
-            text = "Settings",
+            text = "Ayarlar",
             style = TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight(600),
@@ -615,7 +615,7 @@ private fun TestConnectionButton(
         )
     ) {
         when (val state = testState) {
-            is TestState.Idle -> Text("Test Connection")
+            is TestState.Idle -> Text("Bağlantıyı Test Et")
             is TestState.Loading -> CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 strokeWidth = 2.dp,
@@ -624,10 +624,10 @@ private fun TestConnectionButton(
             is TestState.Success -> {
                 Icon(Icons.Default.Check, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Connected — ${state.ms}ms")
+                Text("Bağlandı · ${state.ms} ms")
             }
             is TestState.Error -> {
-                Text("Failed — check key")
+                Text("Başarısız · anahtarı kontrol et")
             }
         }
     }
@@ -787,15 +787,15 @@ private fun AboutSection() {
         border = BorderStroke(1.dp, VoidColor.BorderSubtle)
     ) {
         Column {
-            AboutRow(title = "Version", value = "M1.0 (build 1)")
+            AboutRow(title = "Sürüm", value = "M1.0 (build 1)")
             Divider(thickness = 1.dp, color = VoidColor.BorderSubtle)
-            AboutRow(title = "License", value = "MIT Open Source")
+            AboutRow(title = "Lisans", value = "MIT Açık Kaynak")
             Divider(thickness = 1.dp, color = VoidColor.BorderSubtle)
             AboutRow(title = "GitHub", value = "tokenarc/open-jarvis", isLink = true)
             Divider(thickness = 1.dp, color = VoidColor.BorderSubtle)
             
             Text(
-                text = "Built on Android · From Termux with love",
+                text = "Android'de geliştirildi · Termux'tan sevgiyle",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(400),

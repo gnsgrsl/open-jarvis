@@ -73,13 +73,13 @@ class TutorialMode(private val context: Context) {
     
     private fun generateNarration(action: Action): String {
         return when (action.action) {
-            Action.OPEN_APP -> "Opening ${action.label ?: action.packageName}"
-            Action.TAP -> "Tapping ${action.text ?: "the button"}"
-            Action.TYPE -> "Typing ${action.value}"
-            Action.SCROLL -> "Scrolling ${action.direction ?: "down"}"
-            Action.PRESS_BACK -> "Pressing back"
-            Action.PRESS_HOME -> "Going to home screen"
-            else -> "Performing ${action.action}"
+            Action.OPEN_APP -> "Açılıyor: ${action.label ?: action.packageName}"
+            Action.TAP -> "Dokunuluyor: ${action.text ?: "düğme"}"
+            Action.TYPE -> "Yazılıyor: ${action.value}"
+            Action.SCROLL -> "Kaydırılıyor: ${action.direction ?: "down"}"
+            Action.PRESS_BACK -> "Geri tuşuna basılıyor"
+            Action.PRESS_HOME -> "Ana ekrana dönülüyor"
+            else -> "Uygulanıyor: ${action.action}"
         }
     }
     

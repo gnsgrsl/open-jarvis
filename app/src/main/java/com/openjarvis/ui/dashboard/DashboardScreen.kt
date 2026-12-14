@@ -153,7 +153,7 @@ private fun HeroSection(isSystemActive: Boolean) {
             border = androidx.compose.foundation.BorderStroke(1.dp, VoidColor.BorderGlow)
         ) {
             Text(
-                text = "AI AGENT v0.1",
+                text = "YAPAY ZEKÂ ASİSTANI v0.1",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(500),
@@ -192,7 +192,7 @@ private fun HeroSection(isSystemActive: Boolean) {
         )
         
         Text(
-            text = "Your device. Your commands.",
+            text = "Senin cihazın. Senin komutların.",
             style = TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight(400),
@@ -259,7 +259,7 @@ private fun StatusBadge(isActive: Boolean) {
             Spacer(modifier = Modifier.width(8.dp))
             
             Text(
-                text = if (isActive) "System Active" else "Tap to Activate",
+                text = if (isActive) "Sistem Etkin" else "Etkinleştirmek için dokun",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(500),
@@ -286,17 +286,17 @@ private fun StatsRow(tasks: List<TaskNode>, alpha: Float) {
         ) {
             StatCard(
                 count = animatedCount,
-                label = "Tasks Done",
+                label = "Görev",
                 modifier = Modifier.weight(1f)
             )
             StatCard(
                 count = 0,
-                label = "Apps Used",
+                label = "Uygulama",
                 modifier = Modifier.weight(1f)
             )
             StatCard(
                 count = 0,
-                label = "Patterns",
+                label = "Alışkanlık",
                 modifier = Modifier.weight(1f)
             )
         }
@@ -345,7 +345,7 @@ private fun RecentTasksSection(tasks: List<TaskNode>, alpha: Float) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "RECENT TASKS",
+                text = "SON GÖREVLER",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(600),
@@ -355,7 +355,7 @@ private fun RecentTasksSection(tasks: List<TaskNode>, alpha: Float) {
                 )
             )
             Text(
-                text = "see all →",
+                text = "tümü →",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(500),
@@ -369,7 +369,7 @@ private fun RecentTasksSection(tasks: List<TaskNode>, alpha: Float) {
         
         if (tasks.isEmpty()) {
             Text(
-                text = "No tasks yet. Try opening an app!",
+                text = "Henüz görev yok. Bir uygulama açmayı dene!",
                 style = TextStyle(
                     fontFamily = FontFamily.Default,
                     fontWeight = FontWeight(400),
@@ -388,7 +388,7 @@ private fun RecentTasksSection(tasks: List<TaskNode>, alpha: Float) {
 
 @Composable
 private fun TaskCard(task: TaskNode) {
-    val isSuccess = task.result.contains("Opened") || task.result.contains("Success")
+    val isSuccess = task.result.contains("Opened", ignoreCase = true) || task.result.contains("success", ignoreCase = true)
     val outcomeColor = if (isSuccess) VoidColor.Green else VoidColor.Red
     
     Surface(
@@ -449,7 +449,7 @@ private fun TaskCard(task: TaskNode) {
                     Spacer(modifier = Modifier.width(8.dp))
                     
                     Text(
-                        text = "System App",
+                        text = "Sistem Uygulaması",
                         style = TextStyle(
                             fontFamily = FontFamily.Default,
                             fontSize = 11.sp,
@@ -510,7 +510,7 @@ private fun AppInitialBadge(label: String) {
 private fun QuickAppsSection(apps: List<AppNode>, alpha: Float) {
     Column(modifier = Modifier.alpha(alpha)) {
         Text(
-            text = "QUICK APPS",
+            text = "HIZLI UYGULAMALAR",
             style = TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight(600),
@@ -590,11 +590,11 @@ private fun BottomNavBar(
                     .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                val items = listOf("Home", "Tasks", "Settings")
+                val items = listOf("Ana Sayfa", "Görevler", "Ayarlar")
                 
                 items.forEachIndexed { index, item ->
-                    val isSelected = item == "Home" || item == "Tasks"
-                    val isSettings = item == "Settings"
+                    val isSelected = item == "Ana Sayfa" || item == "Görevler"
+                    val isSettings = item == "Ayarlar"
                     
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -612,7 +612,7 @@ private fun BottomNavBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = if (item == "Home") Icons.Filled.Task else Icons.Filled.Task,
+                                        imageVector = if (item == "Ana Sayfa") Icons.Filled.Task else Icons.Filled.Task,
                                         contentDescription = item,
                                         tint = VoidColor.Violet,
                                         modifier = Modifier.size(22.dp)
@@ -638,8 +638,8 @@ private fun formatRelativeTime(timestamp: Long): String {
     val diff = System.currentTimeMillis() - timestamp
     val minutes = diff / 60000
     return when {
-        minutes < 1 -> "now"
-        minutes < 60 -> "${minutes}m"
-        else -> "${minutes / 60}h"
+        minutes < 1 -> "şimdi"
+        minutes < 60 -> "${minutes} dk"
+        else -> "${minutes / 60} sa"
     }
 }

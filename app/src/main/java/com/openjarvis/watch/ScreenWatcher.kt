@@ -163,7 +163,7 @@ class ScreenWatcher(private val context: Context, private val agentCore: com.ope
         
         rules.add(WatchRule(
             id = "skip-youtube-ads",
-            name = "Auto-skip YouTube ads",
+            name = "YouTube reklamlarını otomatik geç",
             enabled = true,
             trigger = WatchTrigger.TextAppears("Skip Ad", "com.google.android.youtube"),
             action = WatchAction.TapElement("Skip Ad"),
@@ -172,10 +172,10 @@ class ScreenWatcher(private val context: Context, private val agentCore: com.ope
         
         rules.add(WatchRule(
             id = "low-battery-warning",
-            name = "Low battery helper",
+            name = "Düşük pil yardımcısı",
             enabled = true,
             trigger = WatchTrigger.BatteryBelow(15),
-            action = WatchAction.ShowNotification("Low Battery", "Battery below 15%"),
+            action = WatchAction.ShowNotification("Düşük Pil", "Pil %15'in altında"),
             cooldownMs = 3_600_000
         ))
         

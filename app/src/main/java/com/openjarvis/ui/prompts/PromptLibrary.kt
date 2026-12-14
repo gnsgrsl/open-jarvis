@@ -13,52 +13,52 @@ object PromptLibrary {
     )
     
     val categories = listOf(
-        PromptCategory("Social Media", listOf(
-            ExamplePrompt("Post a photo from my gallery to Instagram with caption [caption]"),
-            ExamplePrompt("Share my location to my WhatsApp status"),
-            ExamplePrompt("Reply to the last comment on my Instagram post"),
-            ExamplePrompt("Post a tweet saying [text]"),
-            ExamplePrompt("Create a reel with [song] and post to story")
+        PromptCategory("Sosyal Medya", listOf(
+            ExamplePrompt("Galerimden bir fotoğrafı [açıklama] yazısıyla Instagram'a paylaş"),
+            ExamplePrompt("Konumumu WhatsApp durumumda paylaş"),
+            ExamplePrompt("Instagram gönderimdeki son yorumu yanıtla"),
+            ExamplePrompt("[metin] yazan bir tweet at"),
+            ExamplePrompt("[şarkı] ile bir reels hazırla ve hikâyede paylaş")
         )),
         
-        PromptCategory("Communication", listOf(
-            ExamplePrompt("Call [name] on WhatsApp"),
-            ExamplePrompt("If [name] doesn't pick up, send a voice note saying [message]"),
-            ExamplePrompt("Reply to all unread WhatsApp messages with automated response"),
-            ExamplePrompt("Forward last message from [name] to [other name]"),
-            ExamplePrompt("Schedule a message to send at [time] to [name]")
+        PromptCategory("İletişim", listOf(
+            ExamplePrompt("[kişi]'yi WhatsApp'tan ara"),
+            ExamplePrompt("[kişi] açmazsa [mesaj] diyen bir sesli mesaj gönder"),
+            ExamplePrompt("Okunmamış tüm WhatsApp mesajlarına otomatik yanıt gönder"),
+            ExamplePrompt("[kişi]'den gelen son mesajı [diğer kişi]'ye ilet"),
+            ExamplePrompt("[kişi]'ye [saat]'te gidecek bir mesaj planla")
         )),
         
-        PromptCategory("Productivity", listOf(
-            ExamplePrompt("Take a screenshot, crop it and send to [name]"),
-            ExamplePrompt("Open email, find latest from [sender], summarize it"),
-            ExamplePrompt("Create a note with today's to-do list"),
-            ExamplePrompt("Set 3 alarms: 7am, 8am, and 8:30am"),
-            ExamplePrompt("Add [event] to calendar on [date]")
+        PromptCategory("Verimlilik", listOf(
+            ExamplePrompt("Ekran görüntüsü al, kırp ve [kişi]'ye gönder"),
+            ExamplePrompt("E-postayı aç, [gönderen]'den gelen son mesajı bul ve özetle"),
+            ExamplePrompt("Bugünün yapılacaklar listesiyle bir not oluştur"),
+            ExamplePrompt("3 alarm kur: 07.00, 08.00 ve 08.30"),
+            ExamplePrompt("[etkinlik]'i [tarih] için takvime ekle")
         )),
         
-        PromptCategory("AI Tasks", listOf(
-            ExamplePrompt("Open Gemini and ask it to write a professional bio"),
-            ExamplePrompt("Take photo of text, extract it and translate to Urdu"),
-            ExamplePrompt("Ask ChatGPT to review my resume in Downloads"),
-            ExamplePrompt("Open Perplexity and research [topic]"),
-            ExamplePrompt("Use Claude to summarize this article")
+        PromptCategory("Yapay Zekâ Görevleri", listOf(
+            ExamplePrompt("Gemini'yi aç ve profesyonel bir özgeçmiş yazısı iste"),
+            ExamplePrompt("Bir yazının fotoğrafını çek, metni çıkar ve İngilizceye çevir"),
+            ExamplePrompt("İndirilenler'deki özgeçmişimi ChatGPT'ye incelet"),
+            ExamplePrompt("Perplexity'yi aç ve [konu] hakkında araştırma yap"),
+            ExamplePrompt("Bu makaleyi Claude ile özetle")
         )),
         
-        PromptCategory("Device Control", listOf(
-            ExamplePrompt("Turn WiFi off, enable hotspot"),
-            ExamplePrompt("Lower brightness to 30%, enable DND"),
-            ExamplePrompt("Clear cache of all social media apps"),
-            ExamplePrompt("Find screenshots from this week and delete blurry ones"),
-            ExamplePrompt("Restart Bluetooth and connect to last device")
+        PromptCategory("Cihaz Kontrolü", listOf(
+            ExamplePrompt("Wi-Fi'yi kapat, hotspot'u aç"),
+            ExamplePrompt("Parlaklığı %30'a indir, Rahatsız Etmeyin'i aç"),
+            ExamplePrompt("Tüm sosyal medya uygulamalarının önbelleğini temizle"),
+            ExamplePrompt("Bu haftaki ekran görüntülerini bul, bulanık olanları sil"),
+            ExamplePrompt("Bluetooth'u yeniden başlat ve son cihaza bağlan")
         )),
         
-        PromptCategory("Creative", listOf(
-            ExamplePrompt("Record a 30 second voice memo"),
-            ExamplePrompt("Find a recipe for [dish] online, save to notes"),
-            ExamplePrompt("Build a simple to-do list app with checkboxes"),
-            ExamplePrompt("Extract text from this image using OCR"),
-            ExamplePrompt("Create a photo collage from last 5 photos")
+        PromptCategory("Yaratıcı", listOf(
+            ExamplePrompt("30 saniyelik bir sesli not kaydet"),
+            ExamplePrompt("İnternette [yemek] tarifi bul ve notlara kaydet"),
+            ExamplePrompt("İşaret kutulu basit bir yapılacaklar uygulaması yap"),
+            ExamplePrompt("Bu görseldeki yazıyı OCR ile çıkar"),
+            ExamplePrompt("Son 5 fotoğraftan bir kolaj yap")
         ))
     )
     

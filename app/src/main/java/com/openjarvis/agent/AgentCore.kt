@@ -95,7 +95,7 @@ fun executeTask(cleanCommand: String) {
                             return@withLock
                         }
                         is PromptSanitizer.SanitizeResult.Suspicious -> {
-                            _state.value = AgentState.Running("analyzing...")
+                            _state.value = AgentState.Running("inceleniyor...")
                         }
                         is PromptSanitizer.SanitizeResult.Clean -> { }
                     }
@@ -106,17 +106,17 @@ fun executeTask(cleanCommand: String) {
                         else -> cleanCommand
                     }
                     
-                    _state.value = AgentState.Running("analyzing task...")
+                    _state.value = AgentState.Running("görev inceleniyor...")
                 
                 val plan = taskRouter.analyze(cleanCommand)
                 
-                _state.value = AgentState.Running("reading screen...")
+                _state.value = AgentState.Running("ekran okunuyor...")
                 
                 val screenText = withContext(Dispatchers.IO) {
                     screenReader.extractAllText()
                 }
                 
-                _state.value = AgentState.Running("getting context...")
+                _state.value = AgentState.Running("bağlam toplanıyor...")
                 
                 val memoryContext = graphifyRepo.buildMemoryContext(cleanCommand)
                 
@@ -126,7 +126,7 @@ fun executeTask(cleanCommand: String) {
                     .replace("{AI_APPS}", getInstalledAIApps())
                     .replace("{GRAPHIFY_CONTEXT}", if (memoryContext.isBlank()) "No recent tasks" else memoryContext)
                 
-                _state.value = AgentState.Running("thinking...")
+                _state.value = AgentState.Running("düşünüyor...")
                 
                 val startTime = System.currentTimeMillis()
                 
@@ -137,7 +137,7 @@ fun executeTask(cleanCommand: String) {
                         
                         val validation = LLMResponseValidator.validate(rawJson)
                         val rawForParsing = if (!validation.isValid && validation.errors.isNotEmpty()) {
-                            _state.value = AgentState.Error("Invalid response: ${validation.errors.first()}")
+                            _state.value = AgentState.Error("Geçersiz yanıt: ${validation.errors.first()}")
                             graphifyRepo.logTask(cleanCommand, "failed: validation error", "", 0)
                             return@fold
                         } else {
@@ -154,12 +154,12 @@ fun executeTask(cleanCommand: String) {
                             }
                         
                         if (actions == null) {
-                            _state.value = AgentState.Error("Could not parse AI response")
+                            _state.value = AgentState.Error("Yapay zekânın yanıtı anlaşılamadı")
                             graphifyRepo.logTask(cleanCommand, "failed: parse error", "", 0)
                             return@fold
                         }
                         
-                        _state.value = AgentState.Running("executing ${actions.size} actions...")
+                        _state.value = AgentState.Running("${actions.size} adım uygulanıyor...")
                         
                         executeActions(actions)
                         
@@ -172,7 +172,7 @@ fun executeTask(cleanCommand: String) {
                         
                         analysisEngine.analyzeLastTask()
                         
-                        _state.value = AgentState.Done("done in ${latency}ms")
+                        _state.value = AgentState.Done("${latency} ms'de tamamlandı")
                     },
                     onFailure = { error ->
                         val msg = when {
@@ -214,7 +214,7 @@ fun executeTask(cleanCommand: String) {
 
     private suspend fun executeActions(actions: List<Action>) {
         for ((index, action) in actions.withIndex()) {
-            _state.value = AgentState.Running("action ${index + 1}/${actions.size}")
+            _state.value = AgentState.Running("adım ${index + 1}/${actions.size}")
             
             when (action.action) {
                 Action.OPEN_APP -> {
@@ -225,7 +225,7 @@ fun executeTask(cleanCommand: String) {
                             JarvisAccessibilityService.instance?.openAppByPackage(packageName)
                             graphifyRepo.logAppOpened(packageName, label)
                         } else {
-                            _state.value = AgentState.Error("App not found: $label")
+                            _state.value = AgentState.Error("Uygulama bulunamadı: $label")
                             return
                         }
                     }
